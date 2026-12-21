@@ -1,0 +1,42 @@
+{
+  "lab": "rbdip-full-pipeline",
+  "gates": {
+    "lab1_style": {
+      "passed": true,
+      "weight": 15,
+      "detail": "checkstyle=0, pmd=0, reference_tests=ok"
+    },
+    "lab2_coverage": {
+      "passed": true,
+      "weight": 10,
+      "detail": "line_coverage=0.7711864406779662"
+    },
+    "lab2_schema": {
+      "passed": false,
+      "weight": 10
+    },
+    "lab3_migration": {
+      "passed": false,
+      "weight": 15
+    },
+    "lab4_nplusone": {
+      "passed": false,
+      "weight": 10
+    },
+    "lab4_architecture": {
+      "passed": false,
+      "weight": 10
+    },
+    "lab5_mutation": {
+      "passed": false,
+      "weight": 15,
+      "detail": "mutation_score=None"
+    },
+    "lab5_reference": {
+      "passed": true,
+      "weight": 15
+    }
+  },
+  "score": 40,
+  "max_score": 100
+}
