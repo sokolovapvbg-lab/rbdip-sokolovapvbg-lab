@@ -28,6 +28,12 @@ jobs:
       # Docker уже установлен на GitHub-hosted раннерах - Testcontainers
       # поднимает PostgreSQL сам, отдельный service-контейнер не нужен.
 
+      - name: Настроить Docker Java Client
+        run: |
+          echo "api.version=1.44" > "$HOME/.docker-java.properties"
+          cat "$HOME/.docker-java.properties"
+
+
       - name: Собрать и прогнать проверки (checkstyle, pmd, tests, jacoco)
         run: mvn -B verify
         continue-on-error: true
