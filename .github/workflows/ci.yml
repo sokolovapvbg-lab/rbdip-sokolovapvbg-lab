@@ -18,6 +18,13 @@ jobs:
           java-version: "21"
           cache: maven
 
+      - name: Проверить Docker
+        run: |
+          echo "DOCKER_API_VERSION=$DOCKER_API_VERSION"
+          docker version
+          docker info
+          env | grep -E 'DOCKER|TESTCONTAINERS' || true
+
       # Docker уже установлен на GitHub-hosted раннерах - Testcontainers
       # поднимает PostgreSQL сам, отдельный service-контейнер не нужен.
 
