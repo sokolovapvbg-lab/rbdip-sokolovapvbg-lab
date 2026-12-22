@@ -9,10 +9,10 @@
     "lab2_coverage": {
       "passed": true,
       "weight": 10,
-      "detail": "line_coverage=0.7711864406779662"
+      "detail": "line_coverage=0.792"
     },
     "lab2_schema": {
-      "passed": false,
+      "passed": true,
       "weight": 10
     },
     "lab3_migration": {
@@ -37,6 +37,6 @@
       "weight": 15
     }
   },
-  "score": 40,
+  "score": 50,
   "max_score": 100
 }

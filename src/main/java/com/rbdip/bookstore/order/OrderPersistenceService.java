@@ -12,12 +12,15 @@ public class OrderPersistenceService {
 
     private final OrderRepository orderRepository;
     private final OrderItemRepository orderItemRepository;
+    private final CustomerRepository customerRepository;
 
     public OrderPersistenceService(
             OrderRepository orderRepository,
-            OrderItemRepository orderItemRepository) {
+            OrderItemRepository orderItemRepository,
+            CustomerRepository customerRepository) {
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
+        this.customerRepository = customerRepository;
     }
 
     public Order saveOrder(
@@ -25,12 +28,18 @@ public class OrderPersistenceService {
             List<Product> products,
             List<PricingCalculator.LineItem> lineItems) {
 
-        Order order = new Order(
-                request.customerFullName(),
-                request.customerAddress(),
-                request.customerPhone(),
-                NEW_ORDER_STATUS);
+        Customer customer = customerRepository
+                .findFirstByFullNameAndAddressAndPhone(
+                        request.customerFullName(),
+                        request.customerAddress(),
+                        request.customerPhone())
+                .orElseGet(() -> customerRepository.save(
+                        new Customer(
+                                request.customerFullName(),
+                                request.customerAddress(),
+                                request.customerPhone())));
 
+        Order order = new Order(customer, NEW_ORDER_STATUS);
         order = orderRepository.save(order);
 
         for (int i = 0; i < products.size(); i++) {
@@ -39,8 +48,7 @@ public class OrderPersistenceService {
 
             orderItemRepository.save(new OrderItem(
                     order.getId(),
-                    product.getName(),
-                    product.getPrice(),
+                    product,
                     quantity));
         }
 
