@@ -28,16 +28,18 @@ public class OrderPersistenceService {
             List<Product> products,
             List<PricingCalculator.LineItem> lineItems) {
 
+        Customer newCustomer = new Customer(
+                request.customerFullName(),
+                request.customerAddress(),
+                request.customerPhone());
+
         Customer customer = customerRepository
-                .findFirstByFullNameAndAddressAndPhone(
-                        request.customerFullName(),
+                .findFirstByFirstNameAndLastNameAndAddressAndPhone(
+                        newCustomer.getFirstName(),
+                        newCustomer.getLastName(),
                         request.customerAddress(),
                         request.customerPhone())
-                .orElseGet(() -> customerRepository.save(
-                        new Customer(
-                                request.customerFullName(),
-                                request.customerAddress(),
-                                request.customerPhone())));
+                .orElseGet(() -> customerRepository.save(newCustomer));
 
         Order order = new Order(customer, NEW_ORDER_STATUS);
         order = orderRepository.save(order);
