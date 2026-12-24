@@ -1,4 +1,4 @@
-package com.rbdip.bookstore.reference.order;
+package com.rbdip.bookstore.order;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -8,9 +8,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.rbdip.bookstore.order.PricingCalculator;
-
-class PricingCalculatorCharacterizationTest {
+class PricingCalculatorTest {
 
     private PricingCalculator calculator;
 

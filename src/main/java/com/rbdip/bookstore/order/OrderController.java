@@ -2,13 +2,15 @@ package com.rbdip.bookstore.order;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.transaction.annotation.Transactional;
 
 @RestController
 public class OrderController {
@@ -18,7 +20,9 @@ public class OrderController {
     private final OrderItemRepository orderItemRepository;
 
     public OrderController(
-            OrderService orderService, OrderRepository orderRepository, OrderItemRepository orderItemRepository) {
+            OrderService orderService,
+            OrderRepository orderRepository,
+            OrderItemRepository orderItemRepository) {
         this.orderService = orderService;
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
@@ -34,16 +38,35 @@ public class OrderController {
     @GetMapping("/orders")
     @Transactional(readOnly = true)
     public List<Map<String, Object>> listOrders() {
-        List<Order> orders = orderRepository.findAll();
+        List<Order> orders = orderRepository.findAllWithCustomer();
+
+        if (orders.isEmpty()) {
+            return List.of();
+        }
+
+        List<Long> orderIds = orders.stream()
+                .map(Order::getId)
+                .toList();
+
+        List<OrderItem> allItems =
+                orderItemRepository.findAllWithProductByOrderIds(orderIds);
+
+        Map<Long, List<OrderItem>> itemsByOrderId = allItems.stream()
+                .collect(Collectors.groupingBy(OrderItem::getOrderId));
+
         return orders.stream()
                 .map(order -> {
-                    List<OrderItem> items = orderItemRepository.findByOrderId(order.getId());
+                    List<OrderItem> items =
+                            itemsByOrderId.getOrDefault(order.getId(), List.of());
+
                     return Map.<String, Object>of(
                             "id", order.getId(),
                             "customerFullName", order.getCustomerFullName(),
                             "status", order.getStatus(),
                             "items", items.stream()
-                                    .map(i -> Map.of("productName", i.getProductName(), "quantity", i.getQuantity()))
+                                    .map(i -> Map.of(
+                                            "productName", i.getProductName(),
+                                            "quantity", i.getQuantity()))
                                     .toList());
                 })
                 .toList();

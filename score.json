@@ -9,7 +9,7 @@
     "lab2_coverage": {
       "passed": true,
       "weight": 10,
-      "detail": "line_coverage=0.7923076923076923"
+      "detail": "line_coverage=0.7978339350180506"
     },
     "lab2_schema": {
       "passed": true,
@@ -20,23 +20,23 @@
       "weight": 15
     },
     "lab4_nplusone": {
-      "passed": false,
+      "passed": true,
       "weight": 10
     },
     "lab4_architecture": {
-      "passed": false,
+      "passed": true,
       "weight": 10
     },
     "lab5_mutation": {
-      "passed": false,
+      "passed": true,
       "weight": 15,
-      "detail": "mutation_score=None"
+      "detail": "mutation_score=95.23809523809524"
     },
     "lab5_reference": {
       "passed": true,
       "weight": 15
     }
   },
-  "score": 65,
+  "score": 100,
   "max_score": 100
 }
